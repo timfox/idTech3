@@ -10,6 +10,7 @@
 
 #ifdef __cplusplus
 extern "C" {
+#endif
 
 typedef enum {
 	VK_REFLECT_SRC_NONE = 0,
@@ -37,6 +38,5 @@ void vk_reflection_hierarchy_register( void );
 void vk_reflection_hierarchy_begin_frame( void );
 void vk_reflection_hierarchy_note( vkReflectSource_t source, float weight, const char *note );
 
-#ifdef __cplusplus
 }
 #endif
