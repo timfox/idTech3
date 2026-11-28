@@ -18,6 +18,7 @@ ALWAYS_ON_MACROS = frozenset(
         "VK_CUBEMAP",
         "USE_VULKAN",
         "USE_FOG_COLLAPSE",
+        "VK_CUBEMAP",
     }
 )
 
