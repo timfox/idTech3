@@ -24,7 +24,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define TR_LOCAL_H
 
 #define USE_VK_PBR
-#define VK_PBR_BRDFLUT		// for inspecting codebase, does not toggle brdflut.
 #define VK_CUBEMAP
 #define REF_CUBEMAP_IRRADIANCE_SIZE		64
 #define REF_CUBEMAP_SIZE				256
@@ -2651,7 +2650,6 @@ void RE_ThrottleBackend( void );
 qboolean RE_CanMinimize( void );
 const glconfig_t *RE_GetConfig( void );
 void RE_VertexLighting( qboolean allowed );
-
 
 // pbr
 // mikktspace
