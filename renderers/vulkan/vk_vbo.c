@@ -849,9 +849,6 @@ void R_BuildWorldVBO( msurface_t *surf, int surfCount )
 	// release GPU resources
 	//VBO_Cleanup();
 }
-
-
-
 void VBO_Cleanup( void )
 {
 	int i;
