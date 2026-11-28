@@ -2652,6 +2652,7 @@ qboolean RE_CanMinimize( void );
 const glconfig_t *RE_GetConfig( void );
 void RE_VertexLighting( qboolean allowed );
 
+
 // pbr
 // mikktspace
 void		vk_mikkt_bsp_tri_generate( srfTriangles_t *tri );
