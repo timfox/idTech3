@@ -8,6 +8,8 @@ Documentation is grouped by **tier**. Most files remain at their historical path
 - [COMPATIBILITY.md](COMPATIBILITY.md)
 - [BUILD.md](../BUILD.md)
 - [DEVELOPMENT_SETUP.md](DEVELOPMENT_SETUP.md)
+- [ENGINE_SDK_QUICKSTART.md](ENGINE_SDK_QUICKSTART.md) — `install_engine.sh`, `idtech3-engine` project workflow
+- [TRINITY_COMPATIBILITY.md](TRINITY_COMPATIBILITY.md) — TrinityVision playback, VR protocol, attribution
 - [STEAM.md](STEAM.md) — Steamworks API (`USE_STEAM`), Deck, achievements, overlay
 - [OPENHMD.md](OPENHMD.md) — OpenHMD VR head tracking / software stereo (`USE_OPENHMD`)
 - [ENGINE_MODULE_MANIFEST.md](ENGINE_MODULE_MANIFEST.md) — build profile + source gates

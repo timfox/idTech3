@@ -451,6 +451,18 @@ See [HDR_GAPS.md](HDR_GAPS.md) for HDR pipeline gaps, risks, and render order.
 - Cvars: `r_svgRasterScale`, `r_svgMaxRasterSize`, `r_svgMaxFileBytes`
 - Use `.svg` files in textures/ or gfx/ for scalable UI elements
 
+## Vulkan source conventions
+
+Shipped Vulkan builds always define the capability macros in `renderers/vulkan/tr_local.h` (for example `USE_VBO`, `VK_CUBEMAP`, `USE_VK_PBR`, `USE_FOG_COLLAPSE`). **Do not** wrap new code in `#ifdef USE_VBO` or similar guards—the paths are unconditional and CI rejects reintroduced stubs.
+
+| Maintainer task | Command / file |
+|-----------------|----------------|
+| Guard regression | `tests/scripts/test_stale_compile_flags.sh` (also via `scripts/smoke_test.sh`) |
+| Bulk unwrap legacy guards | `scripts/tools/unwrap_compile_flags.py` |
+| Always-on macro list | `renderers/vulkan/tr_local.h`, `scripts/tools/unwrap_compile_flags.py` (`ALWAYS_ON_MACROS`) |
+
+`USE_VBO` covers static world VBO geometry only; adaptive tessellation grids stay on the classic draw path (see comment in `tr_local.h`).
+
 ## Future Renderers (Planned)
 
 See [RENDERERS_FUTURE.md](RENDERERS_FUTURE.md) for architecture and implementation plans:

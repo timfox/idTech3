@@ -81,7 +81,7 @@ See [CSHARP.md](CSHARP.md). Lua `Engine.*` bindings register on the **client** w
 
 ### FreeUSD (default ON)
 
-`USE_FREEUSD=ON` is the CMake default. The library lives in the **Git submodule** `src/external/FreeUSD` ([gopexllc/FreeUSD](https://github.com/gopexllc/FreeUSD)); `./scripts/compile_engine.sh` runs `git submodule update --init` when needed. If the submodule is missing, CMake **FetchContent** can fetch the same pin (network). Init manually with `./scripts/init_optional_submodules.sh --freeusd`. Disable with `./scripts/compile_engine.sh vulkan nofreeusd` or `-DUSE_FREEUSD=OFF`.
+`USE_FREEUSD=ON` is the CMake default. The library lives in the **Git submodule** `third_party/FreeUSD` ([gopexllc/FreeUSD](https://github.com/gopexllc/FreeUSD)); `./scripts/compile_engine.sh` runs `git submodule update --init` when needed. Legacy path `src/external/FreeUSD` is still accepted when present. If the submodule is missing, CMake **FetchContent** can fetch the same pin (network). Init manually with `./scripts/init_optional_submodules.sh --freeusd`. Disable with `./scripts/compile_engine.sh vulkan nofreeusd` or `-DUSE_FREEUSD=OFF`.
 
 See [FREEUSD.md](FREEUSD.md) for mesh import cvars (`r_freeusd`, `r_freeusdPickLargest`, …) and console tools (`usd_info`, `usd_meshes`, `usd_load`, …). Test USDA files: `tests/data/usd/`.
 
@@ -307,6 +307,16 @@ cd build-vk-Release && ctest -C Release --output-on-failure
 # CTest through presets
 ctest --preset test-vulkan-release
 ```
+
+### Focused headless scripts
+
+| Script | Proves |
+|--------|--------|
+| `tests/scripts/test_stale_compile_flags.sh` | No reintroduced `#ifdef USE_VBO` / `VK_CUBEMAP` / related always-on guards under `renderers/vulkan/`; balanced `#if`/`#endif` (also run from `smoke_test.sh`). |
+| `tests/scripts/test_trinity_compatibility.sh` | TrinityVision commands, `cl_tvSkip`, live seek rejection, attribution in `docs/TRINITY_COMPATIBILITY.md`. |
+| `tests/scripts/test_engine_installer.sh` | `scripts/install_engine.sh` layout (`idtech3-engine`, SDK docs, manifest). |
+
+Vulkan renderer edits that touch preprocessor guards: prefer unconditional code paths defined in `renderers/vulkan/tr_local.h`. Bulk cleanup tool: `scripts/tools/unwrap_compile_flags.py` (see [RENDERERS.md](RENDERERS.md#vulkan-source-conventions)).
 
 ## IDE Setup
 
