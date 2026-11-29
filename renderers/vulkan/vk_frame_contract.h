@@ -5,7 +5,6 @@
  * See docs/RENDERER_FRAME_CONTRACT.md
  */
 
-#ifdef USE_VULKAN
 
 #include "../common/tr_types.h"
 #include <stdint.h>
@@ -89,8 +88,5 @@ void vk_frame_contract_snapshot( vkFrameContractSnapshot_t *out );
 void vk_frame_contract_status_f( void );
 void vk_frame_contract_capture_f( void );
 
-#ifdef __cplusplus
 }
 #endif
-
-#endif /* USE_VULKAN */

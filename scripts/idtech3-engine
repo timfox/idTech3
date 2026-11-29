@@ -35,6 +35,7 @@ Usage:
   idtech3-engine new <name> [directory]  Create a ready-to-run game project
   idtech3-engine run [project] [args...] Run a project with live script reload
   idtech3-engine editor [project]        Run the project with Studio tools open
+  idtech3-engine vr [project] [args...]  Run with headset tracking and stereo
   idtech3-engine package [project]       Validate and create the project's pk3
   idtech3-engine doctor                  Check the installation and host tools
   idtech3-engine help                    Show this help
@@ -54,12 +55,16 @@ case "$command" in
     "$SDK_ROOT/scripts/create_starter_game.sh" "$name" "$out" "$ENGINE_DIR"
     ;;
   run|editor)
+  run|editor|vr)
     project="$(project_dir "${1:-.}")"; [[ $# -eq 0 ]] || shift
     ident="$(project_ident "$project")"
     engine="${IDTECH3_ENGINE_BIN:-$ENGINE_DIR/idtech3}"
     [[ -x "$engine" ]] || die "client binary not found: $engine"
     args=(+set fs_basepath "$(dirname "$project")" +set fs_game "$ident" +set com_scriptWatch 1)
     [[ "$command" == editor ]] && args+=(+set r_studio_tools 1)
+    # UX credit: Trinity VR makes headset play a first-class launch target rather
+    # than requiring authors to remember a collection of console variables.
+    [[ "$command" == vr ]] && args+=(+set vr_openhmd 1 +set vr_openhmdStereo 1)
     exec "$engine" "${args[@]}" "$@"
     ;;
   package)

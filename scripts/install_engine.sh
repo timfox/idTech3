@@ -32,6 +32,7 @@ done
 cp -a "$ROOT/examples/templates/." "$sdkdir/examples/templates/"
 cp -a "$ROOT/config/." "$sdkdir/config/"
 put 0644 "$ROOT/docs/ENGINE_SDK_QUICKSTART.md" "$sdkdir/docs/ENGINE_SDK_QUICKSTART.md"
+put 0644 "$ROOT/docs/TRINITY_COMPATIBILITY.md" "$sdkdir/docs/TRINITY_COMPATIBILITY.md"
 
 if [[ $SDK_ONLY -eq 0 ]]; then
   for binary in idtech3 idtech3_server; do
