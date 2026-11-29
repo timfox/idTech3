@@ -54,6 +54,7 @@ case "$command" in
     [[ -x "$SDK_ROOT/scripts/create_starter_game.sh" ]] || die "SDK files not found (set IDTECH3_SDK_ROOT)"
     "$SDK_ROOT/scripts/create_starter_game.sh" "$name" "$out" "$ENGINE_DIR"
     ;;
+  run|editor)
   run|editor|vr)
     project="$(project_dir "${1:-.}")"; [[ $# -eq 0 ]] || shift
     ident="$(project_ident "$project")"
