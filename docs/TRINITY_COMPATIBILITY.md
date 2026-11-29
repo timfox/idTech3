@@ -28,3 +28,40 @@ seta cl_tvSkip 10
 ```
 
 The skip commands apply to seekable `.tvd` files. Live `TVL1` streams support viewpoint switching but intentionally reject backward or forward seeks.
+
+## TrinityVision (in-engine demo playback)
+
+TrinityVision is the client-side **complete-state replay** path: seekable `.tvd` recordings and live `TVL1` byte streams. Implementation lives in `runtime/client/core/cl_tv.c`. It is separate from **[RTMP live publishing](IDTECH3_TV.md)** (`cl_stream_*` / Owncast ingest), which muxes rendered frames to an external service.
+
+### Console commands
+
+| Command | Role |
+|---------|------|
+| `tv_view` | Select viewpoint index (see `cl_tvViewpoint`). |
+| `tv_view_next` / `tv_next` | Next player viewpoint (aliases). |
+| `tv_view_prev` / `tv_prev` | Previous player viewpoint (aliases). |
+| `tv_seek <msec>` | Absolute seek on seekable `.tvd` (relative to recording timeline). |
+| `tv_forward` / `tv_backward` | Relative skip by `cl_tvSkip` seconds (seekable `.tvd` only). |
+
+Live playback rejects `tv_forward`, `tv_backward`, and `tv_seek` (`Cannot seek a live TV stream.`). Viewpoint commands remain valid on `TVL1`.
+
+### Read-only / UI cvars
+
+| Cvar | Notes |
+|------|-------|
+| `cl_tvTime` | Current playback offset (milliseconds). |
+| `cl_tvDuration` | Total recording length (`.tvd` header). |
+| `cl_tvViewpoint` | Active viewpoint index. |
+| `cl_tvMapName` / `cl_tvMapSerial` | Live map rotation metadata (WASM/browser loader polls these). |
+| `cl_tvPendingMap` / `cl_tvAssetsReady` | On-demand pk3 fetch handshake for live map changes. |
+| `cl_tvStreamClosed` / `cl_tvLiveEnded` | Fetch vs playback end markers (live edge). |
+
+### Tunable cvar
+
+| Cvar | Default | Range | Notes |
+|------|---------|-------|-------|
+| `cl_tvSkip` | `10` | `1`–`600` (integer seconds) | Step size for `tv_forward` / `tv_backward`. |
+
+### Validation
+
+Headless static gates (no game data): `tests/scripts/test_trinity_compatibility.sh` (wired into `scripts/smoke_test.sh`).

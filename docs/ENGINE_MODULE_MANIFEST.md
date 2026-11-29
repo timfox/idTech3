@@ -102,16 +102,16 @@ CMake: `idtech3_append_open_world_qcommon_sources()`.
 
 | Path | Tier | Runtime cvar / notes | Test |
 |------|------|----------------------|------|
-| `src/world/world_district.cpp` | module | `r_district` | `tests/scripts/test_districts.sh` |
-| `src/world/world_open.cpp` | module | `r_openWorld` | `tests/scripts/test_openworld.sh` |
-| `src/world/world_residency.cpp` | module | residency hooks | `tests/scripts/test_openworld_residency.sh` |
-| `src/world/sector_graph.cpp` | module | sector graph | `tests/scripts/test_graph_compute.sh` |
-| `src/world/fog_biology.cpp` | module | `r_fogBiology` | `tests/scripts/test_fog_biology.sh` |
-| `src/world/genetic_gan.cpp` | module | genome slots | `tests/scripts/test_genetic_gan.sh` |
-| `src/world/world_proc.cpp` | module | `r_proc` | `tests/scripts/test_proc.sh` |
-| `src/qcommon/cluster_graph.cpp` | core | always linked (BSP cluster graph; cm_load) |
-| `src/qcommon/cm_stream_merge.c` | core | always linked (cm_stream collision overlay) |
-| `src/qcommon/com_openworld_smoke.c` | core | smoke harness TU |
+| `modules/world/world_district.cpp` | module | `r_district` | `tests/scripts/test_districts.sh` |
+| `modules/world/world_open.cpp` | module | `r_openWorld` | `tests/scripts/test_openworld.sh` |
+| `modules/world/world_residency.cpp` | module | residency hooks | `tests/scripts/test_openworld_residency.sh` |
+| `modules/world/sector_graph.cpp` | module | sector graph | `tests/scripts/test_graph_compute.sh` |
+| `modules/world/fog_biology.cpp` | module | `r_fogBiology` | `tests/scripts/test_fog_biology.sh` |
+| `modules/world/genetic_gan.cpp` | module | genome slots | `tests/scripts/test_genetic_gan.sh` |
+| `modules/world/world_proc.cpp` | module | `r_proc` | `tests/scripts/test_proc.sh` |
+| `engine/core/cluster_graph.cpp` | core | always linked (BSP cluster graph; cm_load) |
+| `engine/core/cm_stream_merge.c` | core | always linked (cm_stream collision overlay) |
+| `engine/core/com_openworld_smoke.c` | core | smoke harness TU |
 
 ---
 
@@ -121,11 +121,11 @@ CMake: [`cmake/client/ClientSources.cmake`](../cmake/client/ClientSources.cmake)
 
 | Folder | Tier | Notes |
 |--------|------|-------|
-| `src/client/core/` | core | `cl_main`, `CL_Frame`, connect, gameframe |
-| `src/client/world/` | module | `USE_OPEN_WORLD` via extension cmake |
-| `src/client/media/` | core | demo, download, cinematics |
-| `src/client/platform/` | core | curl, steam, voip (optional codec strips) |
-| `src/client/*.c` | core | console, UI, sprites shell |
+| `runtime/client/core/` | core | `cl_main`, `CL_Frame`, connect, gameframe, TrinityVision (`cl_tv.c`) |
+| `runtime/client/world/` | module | `USE_OPEN_WORLD` via extension cmake |
+| `runtime/client/media/` | core | demo, download, cinematics |
+| `runtime/client/platform/` | core | curl, steam, voip (optional codec strips) |
+| `runtime/client/*.c` | core | console, UI, sprites shell |
 
 Tests: `test_client_modular.sh`, `test_client_domains.sh`.
 
@@ -144,9 +144,9 @@ CMake: [`cmake/client/ClientExtensionSources.cmake`](../cmake/client/ClientExten
 | `src/extensions/generative/cl_genetic_gan.c` | extension | `USE_GENETIC_GAN` | `tests/scripts/test_genetic_gan.sh` |
 | `src/extensions/generative/cl_ml_worker.c` | extension | `USE_GENETIC_GAN` | same |
 | `src/extensions/generative/cl_generative.c` | extension | any generative flag | wiring grep in tests |
-| `src/client/world/cl_district.cpp` | module | `USE_OPEN_WORLD` | `test_districts.sh` |
-| `src/client/world/cl_openworld.cpp` | module | `USE_OPEN_WORLD` | `test_openworld*.sh` |
-| `src/client/world/cl_proc.cpp` | module | `USE_OPEN_WORLD` | `test_proc.sh` |
+| `runtime/client/world/cl_district.cpp` | module | `USE_OPEN_WORLD` | `test_districts.sh` |
+| `runtime/client/world/cl_openworld.cpp` | module | `USE_OPEN_WORLD` | `test_openworld*.sh` |
+| `runtime/client/world/cl_proc.cpp` | module | `USE_OPEN_WORLD` | `test_proc.sh` |
 | `src/extensions/emulator/emulator_*.c` | extension | `USE_IDTECH3_EMULATOR` | `test_idtech3_emulator.sh`, `unit_emulator_contract` |
 | `renderers/vulkan/extensions/scaffold/vk_emulator_screen.c` | extension | always linked; active when `r_emulatorScreen 1` + `USE_IDTECH3_EMULATOR` build | same |
 
