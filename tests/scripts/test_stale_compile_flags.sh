@@ -26,6 +26,7 @@ STALE_PATTERNS=(
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_VBO\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+VK_CUBEMAP\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_OPENGL\b'
+	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_VULKAN\b'
 )
 
 for pat in "${STALE_PATTERNS[@]}"; do
