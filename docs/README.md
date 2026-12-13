@@ -11,6 +11,7 @@ Documentation is grouped by **tier**. Most files remain at their historical path
 - [STEAM.md](STEAM.md) — Steamworks API (`USE_STEAM`), Deck, achievements, overlay
 - [OPENHMD.md](OPENHMD.md) — OpenHMD VR head tracking / software stereo (`USE_OPENHMD`)
 - [ENGINE_MODULE_MANIFEST.md](ENGINE_MODULE_MANIFEST.md) — build profile + source gates
+- [ENGINE_SDK_QUICKSTART.md](ENGINE_SDK_QUICKSTART.md) — `idtech3-engine` CLI (project scaffold, run, package)
 - [DEPRECATION_POLICY.md](DEPRECATION_POLICY.md)
 
 ## Modules (world / gameplay)
@@ -65,7 +66,8 @@ Documentation is grouped by **tier**. Most files remain at their historical path
 - [CPP23_MIGRATION.md](CPP23_MIGRATION.md) — staged plan for raising converted engine-owned C++ from C++20 to C++23
 - [MODULARIZATION_GUIDE.md](MODULARIZATION_GUIDE.md) — rules and validation for further source-domain splits
 - [RASTER_ULTRA_1.0.md](RASTER_ULTRA_1.0.md) — Raster Ultra base (high-end raster-only; RT locked off). Later milestones: [1.1](RASTER_ULTRA_1.1.md) lighting · [1.3](RASTER_ULTRA_1.3.md) probe GI · [1.4](RASTER_ULTRA_1.4.md) transparency/particles/decals · [1.5](RASTER_ULTRA_1.5.md) present-time AA · [1.6](RASTER_ULTRA_1.6.md) GPU geometry · [1.7](RASTER_ULTRA_1.7.md) atmosphere/weather · [1.8](RASTER_ULTRA_1.8.md) materials · [1.9](RASTER_ULTRA_1.9.md) virtual shadows · [1.10](RASTER_ULTRA_1.10.md) HDR presentation · [1.11](RASTER_ULTRA_1.11.md) reference lab · [1.12](RASTER_ULTRA_1.12.md) frequency-aware / moiré suppression
-- [RENDERER_SPINE_1.0.md](RENDERER_SPINE_1.0.md) — production-certified frame matrix (stabilize before new techniques)- [AUTHORED_MESH_NORMALS.md](AUTHORED_MESH_NORMALS.md) — experimental DCC hard-edge / authored-normal import policy
+- [RENDERER_SPINE_1.0.md](RENDERER_SPINE_1.0.md) — production-certified frame matrix (stabilize before new techniques)
+- [AUTHORED_MESH_NORMALS.md](AUTHORED_MESH_NORMALS.md) — experimental DCC hard-edge / authored-normal import policy
 - [RENDERER_2027.md](RENDERER_2027.md) — GPU-driven hybrid visibility north-star (vis buffer Phase 1)
 - [COLOR_PIPELINE.md](COLOR_PIPELINE.md) — authoritative color spaces + 17-stage order; WBOIT production OIT (`color_pipeline_status`)
 - [WBOIT_CONTRACT.md](WBOIT_CONTRACT.md) — Phase 2.1 frozen WBOIT formats/blends/equations (`oit_contract_status`)
@@ -81,6 +83,7 @@ Documentation is grouped by **tier**. Most files remain at their historical path
 - [P2P_NETWORKING.md](P2P_NETWORKING.md) — Steam SDR / direct_udp P2P, ICE-lite, reconnect/migrate
 - [P2P_NAT_TESTING.md](P2P_NAT_TESTING.md) — P2P NAT CI tiers and live harnesses
 - [IDTECH3_TV.md](IDTECH3_TV.md) — external idTech3-tv / Owncast live-stream publishing
+- [TRINITY_COMPATIBILITY.md](TRINITY_COMPATIBILITY.md) — Trinity ecosystem credits; TrinityVision `.tvd` / `TVL1` playback and VR negotiation
 - [TORRENT_CONTENT.md](TORRENT_CONTENT.md) — optional peer-assisted `.pk3` package delivery
 - [OSCAR_INTEGRATION.md](OSCAR_INTEGRATION.md) — Open OSCAR hybrid AIM (direct FLAP/BOS + Chat rooms, roster, client ImGui)
 - [FACS.md](FACS.md) — Facial Action Coding System Action Units

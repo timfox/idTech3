@@ -14,6 +14,19 @@ For a **build + manual validation checklist** (CI parity, shader coverage, GPU p
 
 Build: `./scripts/compile_engine.sh vulkan` (OpenGL/`opengl` arg is rejected).
 
+### Vulkan source conventions (2026)
+
+Canonical renderer sources live under **`renderers/vulkan/`** (not the removed `src/renderers` shim tree). Several compile-time feature switches that used to wrap optional paths are **unconditionally enabled** in production builds; do not reintroduce preprocessor guards for:
+
+| Removed guard | Current meaning |
+|---------------|-----------------|
+| `USE_VBO` / `USE_VBO_GRID` | World mesh VBO path is always built |
+| `VK_CUBEMAP` | Cubemap sampling paths are always on |
+| `USE_TESS_NEEDS_NORMAL` / `USE_TESS_NEEDS_ST2` | Tessellation varyings are always allocated when tess is used |
+| `#ifndef USE_DEDICATED_ALLOCATION` | Dedicated allocation is the supported path |
+
+**Regression gate:** `tests/scripts/test_stale_compile_flags.sh` (also run from `./scripts/smoke_test.sh`) scans `renderers/vulkan/**` for those patterns and for orphan `#endif` after guard unwraps. C++ contract headers (`vk_*_contract.h`) close `extern "C"` with a second `#ifdef __cplusplus` block — do not collapse that to a bare `}` before `#endif`.
+
 ## Vulkan Renderer (Primary)
 
 The Vulkan 1.4 renderer is the primary rendering backend, built as a shared library (`idtech3_vulkan.so`). Requests Vulkan 1.4 when available; validation layers (Khronos, then LUNARG fallback) are enabled in debug builds on all platforms.

@@ -81,7 +81,7 @@ See [CSHARP.md](CSHARP.md). Lua `Engine.*` bindings register on the **client** w
 
 ### FreeUSD (default ON)
 
-`USE_FREEUSD=ON` is the CMake default. The library lives in the **Git submodule** `src/external/FreeUSD` ([gopexllc/FreeUSD](https://github.com/gopexllc/FreeUSD)); `./scripts/compile_engine.sh` runs `git submodule update --init` when needed. If the submodule is missing, CMake **FetchContent** can fetch the same pin (network). Init manually with `./scripts/init_optional_submodules.sh --freeusd`. Disable with `./scripts/compile_engine.sh vulkan nofreeusd` or `-DUSE_FREEUSD=OFF`.
+`USE_FREEUSD=ON` is the CMake default. The library lives in the **Git submodule** `third_party/FreeUSD` ([gopexllc/FreeUSD](https://github.com/gopexllc/FreeUSD)); a legacy forwarding path `src/external/FreeUSD` is still accepted by `cmake/FreeUSD.cmake`. `./scripts/compile_engine.sh` runs `git submodule update --init` when needed. If the submodule is missing, CMake **FetchContent** can fetch the same pin (network). Init manually with `./scripts/init_optional_submodules.sh --freeusd`. Disable with `./scripts/compile_engine.sh vulkan nofreeusd` or `-DUSE_FREEUSD=OFF`.
 
 See [FREEUSD.md](FREEUSD.md) for mesh import cvars (`r_freeusd`, `r_freeusdPickLargest`, …) and console tools (`usd_info`, `usd_meshes`, `usd_load`, …). Test USDA files: `tests/data/usd/`.
 
@@ -293,6 +293,15 @@ ffmpeg play <file>      # Play a video file
 
 ## Validation
 
+| Script | When to run | What it checks |
+|--------|-------------|----------------|
+| `tests/scripts/test_stale_compile_flags.sh` | After editing `renderers/vulkan/**` | Rejects reintroduced always-on `#ifdef` guards (`USE_VBO`, `VK_CUBEMAP`, …) and orphan `#endif` under the Vulkan tree |
+| `tests/scripts/test_trinity_compatibility.sh` | TV / OpenHMD / installer wiring changes | TrinityVision commands, OpenHMD hooks, `idtech3-engine` installer surface |
+| `tests/scripts/test_engine_installer.sh` | `scripts/idtech3-engine` / SDK layout | Engine SDK CLI smoke |
+| `./scripts/smoke_test.sh release` | After a local `release/` build | Binaries launch; includes `test_stale_compile_flags.sh` when executable |
+| `./scripts/validate_ci_build.sh` | Pre-push parity with Ubuntu CI | SPIR-V, Vulkan Release build, smoke, ctest, renderer regression |
+| `./scripts/renderer_regression_check.sh` | Renderer / shader PRs | Manifest, GLSL `glslang`, Forward+ cap wiring (see [RENDERER_CONFIDENCE.md](RENDERER_CONFIDENCE.md)) |
+
 ```bash
 # Smoke test (verify binaries in release/ work)
 ./scripts/smoke_test.sh release
@@ -307,6 +316,8 @@ cd build-vk-Release && ctest -C Release --output-on-failure
 # CTest through presets
 ctest --preset test-vulkan-release
 ```
+
+**Cross-platform CI** (`.github/workflows/build.yml`): Windows (MSYS2 + MSVC), macOS, Ubuntu x86_64/ARM, and Android matrix jobs install platform-specific deps (for example **zstd** and **Vulkan headers** on macOS, dedicated-server include manifests on MSVC). Docs-only changes under `docs/**` do not trigger the workflow (`paths-ignore`).
 
 ## IDE Setup
 
