@@ -55,6 +55,8 @@ Documentation is grouped by **tier**. Most files remain at their historical path
 ## Guides
 
 - [QUICKSTART.md](QUICKSTART.md)
+- [ENGINE_SDK_QUICKSTART.md](ENGINE_SDK_QUICKSTART.md) — install engine, `idtech3-engine` project workflow
+- [TRINITY_COMPATIBILITY.md](TRINITY_COMPATIBILITY.md) — TrinityVision `.tvd` / VR protocol credits and playback reference
 - [MOD_SDK.md](MOD_SDK.md)
 - [COLLADA.md](COLLADA.md) — native renderer `.dae` static model loading with UVs/authored normals, separate from PMD/PSA conversion tooling
 - [VOXEL_SPRITES.md](VOXEL_SPRITES.md) — MagicaVoxel `.vox` cube-mesh props (`misc_voxel` / `voxel_spawn`)

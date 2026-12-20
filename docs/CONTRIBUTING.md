@@ -46,9 +46,10 @@ Tests include:
 ### Before Submitting
 
 1. **Build** with `./scripts/compile_engine.sh vulkan`
-2. **Run smoke test** - `./scripts/smoke_test.sh release`
+2. **Run smoke test** - `./scripts/smoke_test.sh release` (includes `test_stale_compile_flags.sh` for Vulkan edits)
 3. **Run CTest** - `cd build-vk-Release && ctest -V`
-4. **Check CI** - Push to a branch; CI runs on `main`, `next-gen*`, and related branches
+4. **Renderer / shader PRs** — also run `./scripts/renderer_regression_check.sh` ([RENDERER_CONFIDENCE.md](RENDERER_CONFIDENCE.md))
+5. **Check CI** - Push to a branch; CI runs on `main`, `next-gen*`, and related branches (see [.github/workflows/build.yml](../.github/workflows/build.yml) for Ubuntu, macOS, Windows MSYS2/MSVC, ARM, and Android matrices)
 
 ## Code Quality
 

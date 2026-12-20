@@ -451,6 +451,25 @@ See [HDR_GAPS.md](HDR_GAPS.md) for HDR pipeline gaps, risks, and render order.
 - Cvars: `r_svgRasterScale`, `r_svgMaxRasterSize`, `r_svgMaxFileBytes`
 - Use `.svg` files in textures/ or gfx/ for scalable UI elements
 
+## Vulkan source conventions (Phase 5e layout)
+
+- **Canonical tree:** edit `renderers/vulkan/` (not legacy `src/renderers/` paths in older docs). Shaders: `renderers/vulkan/shaders/glsl/`. Shared renderer types: `renderers/common/`.
+- **Always-on compile-time features:** in this tree, macros such as `USE_VBO`, `USE_VK_PBR`, `VK_CUBEMAP`, and tessellation needs are defined unconditionally in `tr_local.h` / `tr_common.h`. Do **not** reintroduce `#ifdef USE_VBO` / `#ifdef VK_CUBEMAP` branches around production paths; the guarded code is always built.
+- **Bulk unwrap tool:** `python3 scripts/tools/unwrap_compile_flags.py` removes dead `#ifdef` arms for those always-on macros when cleaning legacy files.
+- **CI / smoke gate:** `tests/scripts/test_stale_compile_flags.sh` fails if stale guards return or preprocessor `#if` / `#endif` pairs drift (orphan `#endif`). The script runs from `scripts/smoke_test.sh` before binary checks.
+
+Contract headers (`vk_*_contract.h`) use standard `extern "C"` guards for C++ consumers:
+
+```c
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* ... */
+#ifdef __cplusplus
+}
+#endif
+```
+
 ## Future Renderers (Planned)
 
 See [RENDERERS_FUTURE.md](RENDERERS_FUTURE.md) for architecture and implementation plans:
