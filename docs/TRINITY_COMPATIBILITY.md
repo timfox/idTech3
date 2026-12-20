@@ -17,7 +17,42 @@ These compatibility features do not bundle Trinity game data or Quake III assets
 * [Trinity](https://github.com/ernie/trinity) — gameplay and presentation ideas.
 * [Trinity VR](https://github.com/ernie/trinity-vr) — VR-focused launch and usability ideas.
 
-## TrinityVision playback bindings
+## TrinityVision (`.tvd` / `TVL1`)
+
+Implementation: `runtime/client/core/cl_tv.c` (client playback), server recording in the TV server subsystem. This is **match/demo playback** (seekable recordings and live follow streams), not the separate [idTech3 TV live-stream publisher](IDTECH3_TV.md) (`cl_stream_*` / RTMP).
+
+Open a local `.tvd` with `demo <file.tvd>` (routed through `CL_TV_Open`). Connect to a live map-spanning stream with `tv_openlive <url>`. Status cvars (`cl_tvTime`, `cl_tvDuration`, `cl_tvViewpoint`, …) are **read-only** (ROM); the engine updates them each frame.
+
+### Playback commands
+
+| Command | Purpose |
+|---------|---------|
+| `tv_forward` | Skip forward by `cl_tvSkip` seconds (seekable `.tvd` only). |
+| `tv_backward` | Skip backward by `cl_tvSkip` seconds (seekable `.tvd` only). |
+| `tv_seek <ms>` | Seek to absolute time in milliseconds (`.tvd` only). |
+| `tv_view <n>` | Jump to viewpoint index `n`. |
+| `tv_view_next` / `tv_view_prev` | Cycle viewpoints (aliases: `tv_next`, `tv_prev`). |
+| `tv_openlive <url>` | Start live `TVL1` follow mode. |
+| `tv_resync` | Force stream resync after a stall (live). |
+
+Live `TVL1` streams support viewpoint switching but **reject** `tv_forward`, `tv_backward`, and `tv_seek` (`Cannot seek a live TV stream`).
+
+### Client cvars
+
+| Cvar | Default | Notes |
+|------|---------|-------|
+| `cl_tvSkip` | `10` | Seconds for `tv_forward` / `tv_backward` (range 1–600, archive). |
+| `cl_tvDownload` | `1` | HTTP TVD download at match end: `0` off, `1` prompt, `2` auto (`runtime/client/media/cl_download.c`). |
+| `cl_tvdOffer` | *(ROM)* | Pending download offer filename when prompting. |
+| `cl_tvTime` / `cl_tvDuration` | `0` | Current playback time and total duration (ms, ROM). |
+| `cl_tvViewpoint` | `0` | Active viewpoint index (ROM). |
+| `cl_tvMapName` / `cl_tvMapSerial` | — | Live map identity; serial bumps after in-place map changes (ROM). |
+| `cl_tvPendingMap` / `cl_tvAssetsReady` | — | Live asset fetch handshake for missing map pk3s. |
+| `cl_tvStreamClosed` / `cl_tvLiveEnded` | `0` | Live stream edge flags (loader vs playback). |
+
+Static gate: `tests/scripts/test_trinity_compatibility.sh`.
+
+### Example binds
 
 ```text
 bind leftarrow  tv_backward
@@ -26,5 +61,3 @@ bind uparrow    tv_next
 bind downarrow  tv_prev
 seta cl_tvSkip 10
 ```
-
-The skip commands apply to seekable `.tvd` files. Live `TVL1` streams support viewpoint switching but intentionally reject backward or forward seeks.

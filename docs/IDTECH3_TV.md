@@ -1,5 +1,7 @@
 # idTech3 TV live streaming
 
+> **Not TrinityVision:** match `.tvd` playback and `TVL1` follow streams use the client TV subsystem (`cl_tv*` / `tv_*` commands). See [TRINITY_COMPATIBILITY.md](TRINITY_COMPATIBILITY.md). This page covers **live RTMP publishing** to an external `idTech3-tv` / Owncast service.
+
 `idTech3-tv` is treated as a separate Owncast-compatible service. The engine can publish gameplay to its RTMP ingest endpoint without embedding the Go server in the engine binary.
 
 The default `engine` backend captures rendered engine frames through the renderer capture path and muxes the engine audio mixer through the existing AVI pipe into FFmpeg. Pipe I/O runs on a dedicated streaming worker thread so the main client thread only enqueues capture chunks. The older desktop/audio grab command remains available as the `external` backend for compatibility.

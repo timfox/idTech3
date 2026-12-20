@@ -6,7 +6,7 @@
 
 ```bash
 sudo apt-get install cmake ninja-build pkg-config \
-  libcurl4-openssl-dev mesa-common-dev libxxf86dga-dev libxrandr-dev \
+  libcurl4-openssl-dev libxml2-dev mesa-common-dev libxxf86dga-dev libxrandr-dev \
   libxxf86vm-dev libasound-dev libsdl3-dev libopenal-dev \
   libfreetype6-dev lua5.4 liblua5.4-dev glslang-tools \
   libstdc++-14-dev
@@ -41,6 +41,16 @@ sudo apt-get install libvpx-dev
 # Theora
 sudo apt-get install libtheora-dev
 ```
+
+### macOS (CI parity)
+
+GitHub Actions configures Vulkan Release builds with Homebrew packages aligned to [`.github/workflows/build.yml`](../.github/workflows/build.yml):
+
+```bash
+brew install coreutils sdl3 openal-soft zstd vulkan-headers cmake ninja freetype lua molten-vk bullet pkgconf glslang
+```
+
+Pass `-DVULKAN_INCLUDE_DIR="$(brew --prefix vulkan-headers)/include"` (and add that path to `CMAKE_INCLUDE_PATH`) when CMake cannot find MoltenVK/Vulkan headers. Ubuntu ARM CI matches the Linux package list above plus `libxml2-dev`.
 
 See [COMPATIBILITY.md](COMPATIBILITY.md) for platform-specific notes.
 
@@ -307,6 +317,18 @@ cd build-vk-Release && ctest -C Release --output-on-failure
 # CTest through presets
 ctest --preset test-vulkan-release
 ```
+
+### Headless script gates (no GPU)
+
+| Script | When to run |
+|--------|-------------|
+| `tests/scripts/test_stale_compile_flags.sh` | Any edit under `renderers/vulkan/` (also runs inside `smoke_test.sh`). |
+| `tests/scripts/test_trinity_compatibility.sh` | TrinityVision / `cl_tv.c` playback or credit changes. |
+| `tests/scripts/test_cpp20_sources.sh` | C++20 migration paths (`ctest -R test_cpp20_sources`). |
+| `tests/scripts/test_engine_installer.sh` | `scripts/install_engine.sh` / `idtech3-engine` SDK packaging. |
+| `./scripts/renderer_regression_check.sh` | Renderer, shader, or manifest changes — see [RENDERER_CONFIDENCE.md](RENDERER_CONFIDENCE.md). |
+
+Install the engine SDK locally after a successful build: [ENGINE_SDK_QUICKSTART.md](ENGINE_SDK_QUICKSTART.md) (`./scripts/install_engine.sh`, `idtech3-engine doctor`).
 
 ## IDE Setup
 
