@@ -17,6 +17,8 @@ fail() {
 }
 
 STALE_PATTERNS=(
+	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_OPENGL\b'
+	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_VULKAN\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_VBO_GRID\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_VBO\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_TESS_NEEDS_NORMAL\b'
