@@ -17,6 +17,9 @@ fail() {
 }
 
 STALE_PATTERNS=(
+	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_OPENGL\b'
+	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+RENDERER_VULKAN\b'
+	'^[[:space:]]*#[[:space:]]*if[[:space:]]+defined[[:space:]]*\([[:space:]]*RENDERER_VULKAN[[:space:]]*\)'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_VBO_GRID\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_VBO\b'
 	'^[[:space:]]*#[[:space:]]*ifdef[[:space:]]+USE_TESS_NEEDS_NORMAL\b'
@@ -60,6 +63,27 @@ sys.exit(1 if bad else 0)
 PY
 then
 	fail "preprocessor balance check failed under $VK_ROOT"
+fi
+
+# C++ extern "C" blocks must not emit a bare '}' in C translation units.
+if ! python3 - "$VK_ROOT" <<'PY'
+import re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+bad = False
+for p in sorted(root.rglob('*.h')):
+    text = p.read_text()
+    if 'extern "C"' not in text:
+        continue
+    if re.search(r'\n\}\n#endif\s*$', text) and not re.search(
+        r'#ifdef __cplusplus\n\}\n#endif\s*$', text
+    ):
+        print(f"bad extern C closer: {p}")
+        bad = True
+sys.exit(1 if bad else 0)
+PY
+then
+	fail "extern C closer check failed under $VK_ROOT"
 fi
 
 echo "PASS: test_stale_compile_flags"
